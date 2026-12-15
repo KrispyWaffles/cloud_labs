@@ -66,7 +66,7 @@ and one small next step.
 **Study path.** The main path is now **Stéphane Maarek's Ultimate AWS Certified Solutions
 Architect Associate (SAA-C03) course on Udemy** (switched 2026-10-20). It replaces the
 employer's Skillsoft Percipio course (itself corrected on 2026-10-15 from an earlier note
-that said AWS Skill Builder). The exam is **2026-11-20**, unless I report a change. The local
+that said AWS Skill Builder). The exam is **2026-12-27** (set 2026-12-03, and flagged as likely to move to ~late Feb–early Mar 2027), unless I report a change. The local
 exam guide is in `AWS_Course/AWS_SAA_guide/`. Labs support the course: Claude ties each
 exercise to the exam domain/task it falls under only where the guide supports it, and
 sessions start from the Udemy block I'm on, not from restarting a lab. Failing a lab's

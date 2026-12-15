@@ -4,10 +4,14 @@ The working agreement for course sessions. Claude reads this file, and the revis
 `log.md`, at the start of a course session. Adapted from `transcript-workflow-template.md`
 (the CLF-C02 original, kept untouched as reference).
 
-**Version 3, 2026-10-20.** Moves from Skillsoft Percipio to **Stéphane Maarek's Ultimate AWS
-Certified Solutions Architect Associate (SAA-C03) course on Udemy**. The Percipio work already
-done (block `M01-B01`) is preserved in `log.md` and is not re-done. Git safety rules live in
-`instructions.md` ("Commit and push safety") and apply here; this file doesn't duplicate them.
+**Version 4, 2026-11-23.** Leaner loop: each pasted transcript now gets a **3-question
+multiple-choice quiz** (section 2) instead of two open recall questions; the end-of-block review
+(summary + study notes) is kept but **condensed**; the full 5-question block quiz stays; and all
+**session/lesson time tracking is removed**. Supersedes Version 3 (2026-10-20), which moved the
+course from Skillsoft Percipio to **Stéphane Maarek's Ultimate AWS Certified Solutions Architect
+Associate (SAA-C03) course on Udemy**. The Percipio work already done (block `M01-B01`) is
+preserved in `log.md` and is not re-done. Git safety rules live in `instructions.md` ("Commit and
+push safety") and apply here; this file doesn't duplicate them.
 
 ---
 
@@ -16,7 +20,7 @@ done (block `M01-B01`) is preserved in `log.md` and is not re-done. Git safety r
 | Item | Value |
 |---|---|
 | Exam | AWS Certified Solutions Architect - Associate (SAA-C03) |
-| Exam date | **2026-11-20**, unless the learner reports a change |
+| Exam date | **2026-12-27** (set 2026-12-03; flagged as likely to move to ~late Feb–early Mar 2027 — see `log.md` Exam pacing), unless the learner reports a change |
 | Course | Udemy: Stéphane Maarek, Ultimate AWS Certified Solutions Architect Associate SAA-C03 |
 | Background | Passed Cloud Practitioner. JavaScript / full-stack. Use it to connect unfamiliar infrastructure to familiar applications, without building applications |
 | Exam guide | `AWS_Course/AWS_SAA_guide/` (local, not committed) |
@@ -49,38 +53,39 @@ durations. Claude organizes **only that section**.
 - Record the plan in `log.md` under **Course plans**. Don't re-plan a section without a
   concrete reason.
 
-## 2. After every instructional video
+## 2. Quiz after every transcript
 
 The learner watches one video, then pastes its transcript. Claude **identifies it** from the
-supplied title and the plan, says in one short line which video it received and what's next, and
-runs **exactly two questions, one at a time**, waiting for each answer. The whole check takes
-about two minutes.
+supplied title and the plan, says in one short line which video it received and what's next, then
+runs a **3-question quiz, one question at a time**, waiting for each answer.
 
-1. *"Without looking at the transcript or notes, what did you learn? Explain it in 1 to 3
-   sentences."*
-2. *"What problem does [service or feature from this video] solve?"* (one targeted purpose
-   question)
-
-Then:
-- **Brief, specific feedback.** If the learner struggles, offer **one small hint** and let them
-  **retry** before explaining.
+- **Multiple-choice or multiple-response**, and **state how many to select**.
+- **Plausible alternatives.** No obvious definitions, no trick wording. Only concepts from this
+  video or earlier ones; don't bring in unfamiliar services.
+- Give enough information for a defensible answer, and vary answer positions naturally.
+- Ask for a **brief reason** with each answer; the learner may say "guessing" or "not sure".
+- **After each answer:** right or wrong, the decisive point, why the correct option fits, and why
+  the main alternatives don't. Brief when the reasoning was sound; fuller on a miss or a guess.
+- If the learner struggles, offer **one small hint** and let them **retry** before explaining.
 - **Flag persistent confusion** for the block review and continue.
-- **No third question.** No full summary after each transcript. No application question yet.
+- Fix or replace a flawed question; never penalize the learner for it.
+
 - A pasted transcript is **not** evidence of understanding. Only the learner's own answers are.
-- **Raw transcripts are never saved to the repo.** Keep original summaries, notes, scores,
-  and exercise evidence. Don't introduce persistent transcript storage without discussing it.
-- Administrative videos: acknowledge and continue, with no check.
+- **Raw transcripts are never saved to the repo.** Keep summaries, notes, scores, and exercise
+  evidence. Don't introduce persistent transcript storage without discussing it.
+- Administrative videos: acknowledge and continue, with no quiz.
 
 If an instructional video's identity is genuinely unclear, ask one focused question.
 
 ## 3. End of block
 
-When the learner confirms the videos and quick checks are done, Claude runs, **one stage at a
+When the learner confirms the videos and quizzes are done, Claude runs, **one stage at a
 time** (not the whole session in one response):
 
-### 3.1 Combined summary (about 5 minutes, never more than 10)
+### 3.1 Combined summary (concise)
 
-Plain language, short paragraphs, expanded acronyms, no repetition across videos. It covers:
+Plain language, short paragraphs, expanded acronyms, no repetition across videos. Keep it tight
+but informative — enough to actually understand the block, not an exhaustive retelling. It covers:
 1. **The problem** the concepts solve and why they exist.
 2. **How the concepts connect.**
 3. **One concrete example** (a JavaScript application example when it helps).
@@ -155,9 +160,8 @@ from evidence -> **learner explains** -> clean up.
   including one relevant weak area from the revisit list when appropriate. This is at most a
   few questions, before any notes are shown.
 - The **NAT gateway** item stays on the revisit list and **never blocks unrelated coursework**.
-- **Measure actual time for the first two Udemy blocks**, including checks, quiz, and exercise.
-  Use that, plus real progress and practice results, to review pacing. Don't assume finishing
-  the course equals readiness.
+- Use **real progress and practice results** to review pacing. Don't assume finishing the course
+  equals readiness. (Session and lesson timing are no longer tracked.)
 - **Resume points:** when a session ends mid-block, record partial progress and the exact
   next action in `log.md`. Resume there; don't restart the block.
 - **Four separate statuses**, recorded per block and never merged:
@@ -170,11 +174,12 @@ from evidence -> **learner explains** -> clean up.
 | **Independently explained** | The learner explained why it works, unaided, including at a later recall |
 
 - **Logging approval:** ask **once, consolidated**, at the end of a block or session, after the
-  study notes. One request covers the block result, exercise status, revisit changes, time, and resume point.
-  Don't ask repeatedly. Nothing is written without a yes.
-- **Time reminder (learner's request, 2026-10-21):** the learner times each block with a phone timer.
-  If the time isn't shared by the time the consolidated logging request is made, Claude reminds
-  them to add it, and records it as "not timed" only if they say they don't have it.
+  study notes. One request covers the block result, exercise status, revisit changes, and resume
+  point. Don't ask repeatedly. Nothing is written without a yes.
+- **Exam date (updated 2026-12-03):** the exam date is set to **2026-12-27** but is flagged as likely to
+  move to **~late Feb–early Mar 2027** (not a realistic completion date at the current pace; see `log.md`
+  Exam pacing). No per-session reminder is needed now that a date is set; if the learner reports a new
+  date, update the pacing section in `log.md`, `WORKFLOW.md` and `instructions.md` and re-estimate.
 - **Revisit statuses** are unchanged (Open, Reviewing, Solid; Solid needs two clean recalls on
   different days with no hints). Never claim later-day understanding unless it happened.
 
@@ -213,7 +218,8 @@ for the block**, for the learner to paste into a Google Doc and use for referenc
   this block; comparisons as short bullets; decision rules (requirements lead to choices, not
   keyword tricks); mistakes to watch for (the learner's own misses from this block); and 3 to 4
   recall prompts. Not a flashcard system.
-- **Detailed but simple:** solid detail, short sentences, one concrete example.
+- **Concise but complete:** short sentences, one concrete example, enough detail to understand
+  and review the block — no padding or repetition. Comprehension over coverage.
 - **Original wording only.** Never paste transcript text. Label supplemental content as such.
   Include the learner's own verified observations (for example, what their console showed).
 - **Two outputs per block:** `AWS_Course/notes/<block id>.md` (the source copy) and the running

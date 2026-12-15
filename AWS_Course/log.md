@@ -42,17 +42,20 @@ silently, and nothing is recorded as done that wasn't.
 | 13 | High availability vs fault tolerance | Blurred the two in the video check; then got M01-B01 Q1 right on first attempt | M01-B01, 2026-10-18 | 1 | Reviewing | Recall 2026-10-19: definitions right, cost needed a prompt. One more clean recall including cost |
 | 14 | Which services are global vs regional (IAM and Route 53 global; EC2 and Lambda regional) | In the S03-B01 exercise predicted IAM regional and Lambda global; the console showed the opposite. Explained global vs regional scope correctly afterwards | S03-B01, 2026-10-21 | 2 | Open | Another recall on a different day with no notes. 2026-10-22 recall: 5 of 6 right; put CloudFront as regional while unsure (it is global) |
 | 15 | Account alias: a friendly, unique sign-in URL in place of the 12-digit account ID (not a security control) | Answered the alias purpose question with a different idea (removing a compromised user), then learned the real purpose | S04-B01, 2026-10-22 | 1 | Reviewing | Recall 2026-10-26 was right (friendlier sign-in URL; account ID still shows after sign-in), with wording fixes. One more clean recall on a different day |
-| 16 | IAM user and group access is long-term; temporary credentials come from roles | Described user and group access as temporary in the video check | S04-B01, 2026-10-22 | 1 | Reviewing | Answered in S04-B04: a role gives a service credentials without a stored key, and S04-B04 Q1 was right on first attempt. One more clean recall on a different day: where do temporary credentials come from? |
-| 17 | Policy structure: Version, Id, Statement (Sid, Effect, Principal, Action, Resource, Condition) | Could not list the policy parts in the video 1 recall and the video 4 gaps; can read a policy with wildcards | S04-B02, 2026-10-24 | 1 | Open | Recall on a different day: name the parts, and say which four matter for the exam |
+| 16 | IAM user and group access is long-term; temporary credentials come from roles | Described user and group access as temporary in the video check | S04-B01, 2026-10-22 | 1 | Solid | S04-B04 Q1 right on first attempt (2026-11-04); 2026-12-02 warm-up right again (a role gives EC2 temporary credentials). Two clean recalls on different days, no hints → Solid. Stays listed to catch repeat misses |
+| 17 | Policy structure: Version, Id, Statement (Sid, Effect, Principal, Action, Resource, Condition) | Could not list the policy parts in the video 1 recall and the video 4 gaps; can read a policy with wildcards | S04-B02, 2026-10-24 | 1 | Reviewing | 2026-12-02 warm-up: named `Effect` as the Allow/Deny switch correctly; the full structure was re-presented, not listed unaided. One clean unaided recall of all the parts on a different day |
 | 18 | Inline policy vs a managed policy attached directly | Was unsure of the difference; chose the managed-policy-on-groups answer correctly in the quiz | S04-B02, 2026-10-26 | 1 | Reviewing | Recall on a different day: which is reusable, and which is deleted with its user |
 | 19 | MFA device types and which are physical (virtual app, U2F security key, hardware key fob, GovCloud key fob) | Picked the virtual app for a question that required a physical device (S04-B02 Q5); the fresh check afterwards was right | S04-B02, 2026-10-26 | 1 | Reviewing | Recall on a different day: name the four types and say which are physical |
-| 20 | A password policy cannot require MFA; MFA is a separate per-identity control | Wrote in the reflection that password policies can require two-factor authentication | S04-B02, 2026-10-26 | 2 | Open | Missed again in S04-B05 Q5 (picked the password policy as the way to require MFA); the fresh check afterwards was right. Recall on a different day: what does a password policy control, and what does it not? |
+| 20 | A password policy cannot require MFA; MFA is a separate per-identity control | Wrote in the reflection that password policies can require two-factor authentication | S04-B02, 2026-10-26 | 2 | Reviewing | 2026-12-02 warm-up: clean recall with correct reasoning (no "require MFA" option in the password policy; MFA is a separate per-identity control) — the first clean recall after 2+ misses. One more clean recall on a different day → Solid |
 | 21 | Reading the question's decisive requirement instead of answering the one I expected | Same pattern in Percipio M01-B01 (Q2 to Q4) and S04-B02 Q5 (answered for a different requirement than 'physical') | M01-B01, 2026-10-18 | 3 | Open | Underline the word that decides it in the question. Recurred in S04-B05 Q5 (answered with the audit tool when the question asked what to do). No recurrence in S04-B03 or S04-B04 |
 | 22 | The recommended alternatives to long-lived keys (CloudShell, CLI with IAM Identity Center) exist to avoid stored keys | Answered the alternatives question backwards in the S04-B03 video 2 check, describing the benefit of long-lived keys | S04-B03, 2026-11-02 | 1 | Open | Recall on a different day: what problem do the alternatives solve, and why are long-lived keys the risk? |
 | 23 | Authentication vs authorization (the access key authenticates; the policy authorizes) | Session recall 2026-11-02 was partial (said MFA is authentication and did not say that an access key handles it); then S04-B03 Q5 was right on first attempt | S04-B03, 2026-11-02 | 1 | Reviewing | One more clean recall on a different day: define each and say which an access key handles |
 | 24 | A role's trusted entity (who may assume it) vs its attached policy (what it may do) | Described the trusted entity as what the role is for; then right in S04-B04 Q2 and Q5 | S04-B04, 2026-11-04 | 1 | Reviewing | Recall on a different day: what does each one decide? |
-| 25 | Credentials Report is account level; Access Advisor is user level and is not an activity log | Described Access Advisor as permissions and the users assigned, and compared it to CloudWatch; then right in S04-B04 Q3 and Q4 | S04-B04, 2026-11-04 | 1 | Reviewing | Recall on a different day: what does each tool show, and at what level? |
+| 25 | Credentials Report is account level; Access Advisor is user level and is not an activity log | Described Access Advisor as permissions and the users assigned, and compared it to CloudWatch; then right in S04-B04 Q3 and Q4 | S04-B04, 2026-11-04 | 1 | Solid | S04-B04 Q3/Q4 right on first attempt (2026-11-04); 2026-12-02 warm-up right again (credentials report = account-level inventory, vs Access Advisor per-user). Two clean recalls on different days, no hints → Solid. Stays listed to catch repeat misses |
 | 26 | Check the real account state instead of assuming (MFA, access keys, password policy) | Predicted wrong in the S04-B04 audit (MFA and keys); assumed a custom password policy existed when only the default applied (S04-B05) | S04-B04, 2026-11-04 | 2 | Open | Before saying a control is in place, check it (credentials report, CLI or console). Track whether it recurs |
+| 27 | A security group sits outside the instance (a gate in front of it), not inside the OS, and holds allow rules only (deny is a NACL) | In S05-B01 Q3 picked "filters inside the OS" (false) and missed "allow rules only" | S05-B01, 2026-12-07 | 1 | Reviewing | S05-B02 2026-12-14: Q4 chose NACL for a deny requirement cold, with correct reasoning (SG = allow-only), and SG-lives-outside taught/quizzed 3/3. First clean recall on a different day → Reviewing. One more unaided recall → Solid |
+| 28 | Why the private IPv4 is stable (assigned from the subnet) while the public IPv4 rotates (from AWS's pool) on stop/start | In S05-B01 Q2 gave the right answer but the wrong why ("a security thing") | S05-B01, 2026-12-07 | 1 | Reviewing | Right answer, reasoning corrected the same session. S05-B02 2026-12-14: applied the stop/start rotation correctly (grab the new public IP), but the *why* (subnet vs AWS pool) was not re-tested unaided. One clean recall of the why on a different day |
+| 29 | "My IP" as an SG rule source = my *client's* address (changes when my connection changes), distinct from the instance's own public IP that rotates on stop/start | In S05-B02 explained the "My IP" timeout warning using the instance stop/start IP instead; corrected same session | S05-B02, 2026-12-14 | 1 | Reviewing | Surfaced and corrected same session. One clean recall on a different day: what does "My IP" refer to, and how is it different from the instance's public IP changing? |
 
 *Seeded 2026-10-14 from `PROGRESS.md` and lab Q&A results. Edit anything that doesn't
 match my own sense of where I'm stuck.*
@@ -74,8 +77,8 @@ mapped separately where the exam guide supports it (`WORKFLOW.md`, section 9).
 | S04-B03 | Section 4 | 8. AWS Access Keys, CLI and SDK (4:03)<br>12. AWS CLI Hands On (3:50, Udemy hands-on)<br>14. AWS CloudShell (3:53)<br>Setup videos 9 to 11 (Windows 1:45, Mac OS X 1:28, Linux 1:30) skipped as administrative; the 0:12 CloudShell Region Availability item is a short read | Explain how access keys, the CLI and SDKs let code and people call AWS, and when CloudShell is the easier option | Task 1.2 (application configuration and credentials security, from its knowledge list). Foundations only | Complete, logged 2026-11-03 |
 | S04-B04 | Section 4 | 15. IAM Roles for AWS Services (1:39)<br>16. IAM Roles Hands On (2:05, Udemy hands-on)<br>17. IAM Security Tools (0:54)<br>18. IAM Security Tools Hands On (2:23, Udemy hands-on) | Explain why AWS services use roles instead of stored keys, and which IAM tools show who can do what | Task 1.1 (roles, role-based access, access visibility) | Complete, logged 2026-11-11 |
 | S04-B05 | Section 4 (section close) | 19. IAM Best Practices (1:29)<br>20. IAM Summary (1:05, wrap-up)<br>IAM & AWS CLI Quiz (Udemy section quiz) | Pull the IAM ideas together as a short best-practices checklist | Task 1.1 (security best practices). Practical to be decided: a read-only self-check of my own account against the checklist | Complete, logged 2026-11-11 |
-| S05-B01 | Section 5: EC2 Fundamentals (16 lectures, 1 hr 37 min, plus a section quiz) | 1. AWS Budget Setup (5:05, setup: no check; a budget alert already exists)<br>2. EC2 Basics (3:32)<br>3. Create an EC2 Instance with EC2 User Data to have a Website Hands On (13:48, Udemy hands-on)<br>4. EC2 Instance Types Basics (4:51) | Explain what an EC2 instance is and what it is made of, launch one that serves a web page, and choose an instance type for a workload | Task 3.2 (the guide lists selecting compute options and features, such as EC2 instance types) | Planned |
-| S05-B02 | Section 5 | 5. Security Groups & Classic Ports Overview (7:18)<br>6. Security Groups Hands On (4:45, Udemy hands-on)<br>7. SSH Overview (2:47)<br>8. How to SSH using Linux or Mac (7:05, Udemy hands-on)<br>Skipped as not applicable (Mac): How to SSH using Windows (6:08), How to SSH using Windows 10 (5:01) | Explain how security groups control traffic by port and source, and connect to an instance over SSH | Task 1.2 (the guide lists controlling ports, protocols and network traffic, and security groups as VPC security components) | Planned |
+| S05-B01 | Section 5: EC2 Fundamentals (16 lectures, 1 hr 37 min, plus a section quiz) | 1. AWS Budget Setup (5:05, setup: no check; a budget alert already exists)<br>2. EC2 Basics (3:32)<br>3. Create an EC2 Instance with EC2 User Data to have a Website Hands On (13:48, Udemy hands-on)<br>4. EC2 Instance Types Basics (4:51) | Explain what an EC2 instance is and what it is made of, launch one that serves a web page, and choose an instance type for a workload | Task 3.2 (the guide lists selecting compute options and features, such as EC2 instance types) | Complete, logged 2026-12-07 |
+| S05-B02 | Section 5 | 5. Security Groups & Classic Ports Overview (7:18)<br>6. Security Groups Hands On (4:45, Udemy hands-on)<br>7. SSH Overview (2:47)<br>8. How to SSH using Linux or Mac (7:05, Udemy hands-on)<br>Skipped as not applicable (Mac): How to SSH using Windows (6:08), How to SSH using Windows 10 (5:01) | Explain how security groups control traffic by port and source, and connect to an instance over SSH | Task 1.2 (the guide lists controlling ports, protocols and network traffic, and security groups as VPC security components) | **Done — 5/5, logged 2026-12-14** |
 | S05-B03 | Section 5 | 9. SSH Troubleshooting (1:23, read)<br>10. EC2 Instance Connect (3:15)<br>11. EC2 Instance Roles Demo (4:19, Udemy hands-on) | Fix common SSH problems, connect without a key file, and give an instance permissions through a role instead of stored keys | Task 1.1 (roles and role-based access); builds on S04-B04 | Planned |
 | S05-B04 | Section 5 (section close) | 12. EC2 Instance Purchasing Options (9:48)<br>13. Spot Instances & Spot Fleet (8:52)<br>14. EC2 Instances Launch Types Hands On (8:52, Udemy hands-on)<br>EC2 Fundamentals Quiz (Udemy section quiz) | Compare purchasing options by cost, availability and commitment, and pick one for a workload | Task 4.2 (the guide lists AWS purchasing options such as Spot Instances, Reserved Instances and Savings Plans) | Planned |
 
@@ -107,6 +110,7 @@ separately.
 
 | Block | Date | First-attempt score | Missed / guessed / assisted concepts (revisit #) | Watched | Practiced | Verified | Independently explained | Time (approx.) | Next review action |
 |---|---|---|---|---|---|---|---|---|---|
+| S05-B01 (Udemy) | 2026-12-02 to 2026-12-07 | 4/5 (single 3/3, multi 1/2) | Q3 security groups: picked "filters inside the OS" (false) with the default-traffic rule, missed "allow rules only" (#27). Q2 right answer but reasoning corrected (#28). Per-video: EC2 Basics 2/3 (user data "runs once" needed a hint), hands-on 2/3 (ports 22/80 needed a hint), Instance Types 3/3 | Yes (3 instructional + admin budget) | Yes (Udemy hands-on: launched, user-data web server, stop/start IP change seen) | Yes (terminated, no EIPs, delete-on-termination cleaned the volume, ~$0) | Partial (explained stop/terminate and IP behavior; the why for the fixed private IP needed correcting) | Not tracked (v4 workflow) | Recall #27, #28 on a different day. Notes in `AWS_Course/notes/S05-B01.md` |
 | S04-B05 (Udemy) | 2026-11-10 to 2026-11-11 | 4/5 (single 2/3, multi 2/2), no guesses marked | Q5: tried to use the password policy (and the credentials report) when the question asked how to make a password alone never enough, which is MFA per user (#20, #21). Fresh check right | Yes (2 videos; IAM Summary was the wrap-up with no check; times 1:30, 1:15) | Yes (checklist audit; removed an unused console password; set a custom password policy) | Yes (CLI confirmed the report, the removal and the policy) | Not yet (the question on why removing the console password satisfies the MFA item was not answered) | About 30 to 45 min combined with S04-B04, learner's estimate, including the hands-on work (video times 1:30 and 1:15) | Recall #20, #21, #26 on different days. Notes in `AWS_Course/notes/S04-B05.md` |
 | S04-B04 (Udemy) | 2026-11-03 to 2026-11-04 | 5/5 (single 3/3, multi 2/2), no guesses | No quiz misses. Check gaps: trusted entity vs policy (#24), Access Advisor described backwards and compared to CloudWatch (#25). Audit predictions wrong on MFA and access keys (#26) | Yes (4 of 4 videos; times 1:30, 1:57, 0:50, 2:19) | Yes (created a role for EC2, read the credentials report, reviewed Access Advisor, deleted the test role) | Yes (CLI confirmed the report and the cleanup) | Not yet | About 30 to 45 min combined with S04-B05, learner's estimate, including the hands-on work (video times total 6:36) | Recall #24, #25, #22 on different days. Notes in `AWS_Course/notes/S04-B04.md` |
 | S04-B03 (Udemy) | 2026-10-28 to 2026-11-03 | 5/5 (single 3/3, multi 2/2), no guesses | No quiz misses. Check gaps: purpose of access keys (partial), recommended alternatives answered backwards (#22), authentication vs authorization recall partial (#23) | Yes (3 of 3 videos; times 3:19, about 15 min with the hands-on, 3:50) | Yes (test user, key and named profile; access denied with exit 254; CloudShell watched; key rotation on the CLI user) | Yes (CLI checks after each step; old key deactivated then deleted; one Active key remains) | Not yet (explained in session; confirm at a later recall) | 90 to 120 min, learner's estimate, including the rotation practical and breaks | Recall #22, #23, #16 on different days. Notes in `AWS_Course/notes/S04-B03.md` |
@@ -127,6 +131,36 @@ One block per logged block, added when it's logged:
 |---|---|---|---|---|---|---|
 | 1 | single / multi (pick N) | ... | ... | ... | right / wrong / partial / guessed | hint used? |
 ```
+
+### S05-B02 Security Groups & SSH (Udemy, 2026-12-14)
+First-attempt score **5/5** (single-answer 4/4, multi-select 1/1), no guesses marked. Logged 2026-12-14.
+
+| Q | Type | Topic | My answer + reason | Correct answer | First attempt | Notes |
+|---|---|---|---|---|---|---|
+| 1 | single | Lowest-maintenance inbound source for a DB behind a churning web tier | C: reference the web tier's security group as the source | C | right | Authorize by SG, not IPs, so autoscaling churn doesn't matter. (LB/ASG used only as flavor — not yet covered) |
+| 2 | single | Instant "connection refused" on port 80, SG allows 80 | B: app isn't running / wrong port — look inside the instance | B | right | Refused = SG passed it, app is the problem. Timeout vs refused locked in |
+| 3 | single | Same SG not available when launching in a new region | C: SGs are scoped to a region/VPC, recreate it | C | right | Reasoning sound |
+| 4 | single | Block one specific malicious IP | B: SGs are allow-only; use a NACL to deny | B | right | Weighed A vs B, chose B with correct reasoning — closes #27 cold |
+| 5 | multi (pick 2) | New SG, no rules — what's true | A, D: all inbound blocked, all outbound allowed | A, D | right | Reasoning sound (no way in without an inbound rule; outbound open by default) |
+
+Per-video quizzes: Security Groups hands-on 3/3, Security Groups theory/deep-dive 3/3, SSH Windows/PuTTY 3/3 (concepts only), SSH Linux/Mac 3/3. SG videos re-covered this session, consistent with the 2026-12-09 3/3 (quizzed then but never block-logged — the gap that prompted this session).
+
+Practical: the Udemy Mac/Linux `ssh` hands-on satisfied the block's practical. Launched a `t2.micro` (Amazon Linux 2023), triggered the "Unprotected Private Key File" error on purpose, fixed with `chmod 0400`, connected as `ec2-user`, explored instance metadata at `169.254.169.254` (AL2023 → IMDSv2, token flow needed), then terminated the instance and removed the SG (instance first). Free-tier lapsed; all-region sweep clean. Windows/PuTTY hands-on waived (Mac) — concepts only, not exam-tested.
+
+### S05-B01 EC2 Fundamentals (Udemy, 2026-12-02 to 2026-12-07)
+First-attempt score **4/5** (single-answer 3/3, multi-select 1/2). Logged 2026-12-07.
+
+| Q | Type | Topic | My answer + reason | Correct answer | First attempt | Notes |
+|---|---|---|---|---|---|---|
+| 1 | single | Stop vs terminate for an idle dev box | B: stop it; compute stops, EBS keeps tools/data for a small storage cost | B | right | Reasoning sound |
+| 2 | single | Which IP is unchanged after stop/start | B: private IPv4 stays | B | right | Right answer; the why was shaky ("a security thing"), corrected to: private = from the subnet, public = from AWS's pool (#28) |
+| 3 | multi (pick 2) | True statements about security groups | B, D: default inbound blocked/outbound allowed, and "filters inside the OS" | A, B | wrong | D is false: an SG lives outside the instance; A was the catch (allow rules only, deny is a NACL) (#27) |
+| 4 | single | Instance family for a CPU-bound nightly batch job | B: c5 compute optimized | B | right | Reasoning sound |
+| 5 | multi (pick 2) | True statements about user data | B, C: runs once at first launch, runs as root | B, C | right | Reasoning sound |
+
+Per-video quizzes: EC2 Basics 2/3 (user data "runs once" needed a hint, then right in Q5), hands-on 2/3 (security-group ports 22/80 needed a hint), Instance Types 3/3 (naming convention, memory vs storage optimized, compute optimized all clean). Warm-up recall at the start of the session (2026-12-02, not scored): 4/4 on IAM items #16, #25, #20, #17 — folded into the revisit list.
+
+Practical: the Udemy hands-on satisfied the block's practical. Launched a `t2.micro` with user data serving a web page, observed the public IP change across a stop/start, then terminated. Verified ~$0: instance terminated, no Elastic IPs, delete-on-termination removed the root volume. Free-tier year appears to have lapsed (EBS/EIP would bill), so termination mattered.
 
 ### S04-B05 IAM best practices and section summary (Udemy, 2026-11-10 to 2026-11-11)
 First-attempt score **4/5** (single-answer 2/3, multi-select 2/2), no guesses marked. Logged 2026-11-11.
@@ -296,6 +330,7 @@ Four separate statuses (`WORKFLOW.md`, section 5): Watched, Practiced, Verified,
 
 | Block | Exercise | Type (Udemy lesson / lab reuse / extension / new / design) | Where (folder) | Practiced | Verified | Independently explained | Guided or independent | Cleanup | Unresolved |
 |---|---|---|---|---|---|---|---|---|---|
+| S05-B01 | Udemy hands-on: launch a `t2.micro` with user data serving a web page; observe the public IP change across a stop/start; terminate | Udemy hands-on lesson | None (no files; study notes in `AWS_Course/notes/S05-B01.md`) | Yes | Yes (terminated, no EIPs, delete-on-termination removed the root volume, ~$0) | Partial (explained stop/terminate and IP behavior; the why for the fixed private IP needed correcting) | Guided | Instance terminated and verified; no Elastic IPs; root volume deleted on termination | Why the private IP is stable vs the public IP rotating (#28); SG sits outside the instance, allow rules only (#27) |
 | S04-B05 | Checklist audit of my own account against the IAM best practices (read-only), then removed a never-used console password and set a custom password policy | Read-only audit plus two small real fixes | None (no files; study notes in `AWS_Course/notes/S04-B05.md`) | Yes | Yes (CLI confirmed the removal and the policy) | Not yet | Guided | Nothing created to delete | The password policy is weak (short minimum length, users cannot change their own password) |
 | S04-B04 | Udemy hands-on (create a role for EC2, credentials report, Access Advisor), plus a predict-then-check audit of my own account (read-only) and deletion of the test role | Udemy hands-on lessons plus a read-only audit | None (no files; study notes in `AWS_Course/notes/S04-B04.md`) | Yes | Yes (CLI confirmed the report and the cleanup) | Not yet | Guided | Test role and its instance profile deleted and verified; the credentials-report CSV deleted | An old unused role from an earlier project remains |
 | S04-B03 | Udemy hands-on (CLI with a test user's key, named profile, access denied), CloudShell watched, then key rotation on the CLI user as an admin IAM user (extension of the key lesson) | Udemy hands-on lesson plus a real-world extension | None (no files; study notes in `AWS_Course/notes/S04-B03.md`) | Yes | Yes (CLI at each step; only one Active key remains) | Not yet | Guided | Test user, key, profile and key files removed; old key deactivated then deleted; screenshots reviewed and clean | Why alternatives to long-lived keys exist (#22); authentication vs authorization (#23) |
@@ -323,7 +358,7 @@ Where to pick up if a block was interrupted.
 
 | Block | Videos received | Stage reached | Next action |
 |---|---|---|---|
-| *(none in progress)* | | | |
+| S05-B02 (EC2: Security Groups & SSH) | — | **Block complete and logged 2026-12-14** (5/5 block review, all per-video quizzes 3/3, hands-on done + torn down). See the S05-B02 score section and `notes/S05-B02.md`. | **Next session:** short recall warm-up (good candidates: #27 SG allow-only/NACL, #29 "My IP" vs instance IP, #28 the private/public IP *why*), then continue Section 5 — EC2 Instance Connect and/or the EC2 purchasing options (On-Demand / Reserved / Spot). Confirm the exact next videos from `courseScreenshot.pdf`. |
 
 ## Parked / unresolved
 
@@ -339,18 +374,18 @@ Where to pick up if a block was interrupted.
 - **2026-10-26, optional:** set a custom password policy (raise the minimum length and require character types). Do not turn on expiration with administrator reset while one console admin exists, or I could lock myself out.
 
 - **2026-11-11, updated:** the CLI user's console password was removed and a custom password policy was set. Still open: strengthen the password policy (longer minimum, require numbers, let users change their own password, prevent reuse), replace the CLI user's direct admin policy with a narrower one in lab 08, add a second kind of MFA, and review the old unused role from the August project.
-- **2026-11-11, exam pacing decision pending:** see Exam pacing.
+- **2026-12-03, exam pacing decided:** exam set to 2026-12-27 but flagged to move to ~late Feb–early Mar 2027; see Exam pacing. Course total confirmed: 33 sections, 399 lectures, 27 h 25 min.
 
 ## Exam pacing
 
 | Item | Value |
 |---|---|
-| Exam date | 2026-11-20 |
+| Exam date | **2026-12-27** (set 2026-12-03; flagged as likely to move to ~late Feb–early Mar 2027 — see the pacing decision below) |
 | Percipio listed duration (previous course) | 32 h 35 min (21 courses = 30 h 25 min, plus 3 other items = 2 h 10 min). Listed video time, not total study time |
-| Udemy course duration | Not yet known; comes from the section screenshots |
+| Udemy course duration | **27 h 25 min** of video across **33 sections, 399 lectures** (confirmed 2026-12-03 from the full curriculum screenshot, `AWS_Course/courseScreenshot.pdf`). Plus 1 practice test and 11 articles |
 | Pace preference | 1.5 to 2 blocks per day, flexible, not a minimum |
 | First-pass finish | The earlier Nov 7 to 10 target was set for the Percipio course length, has passed, and no longer stands. Checked 2026-11-11: about 1 h 10 min of Udemy video covered in about 3 weeks (6 blocks) against roughly 27 h of course video (read from a small screenshot), with 9 days to the exam. Finishing the course by Nov 20 is not realistic at any observed pace |
-| Exam pacing decision | **Decided 2026-11-11: move the exam date out** for more breathing room. The new date is **not yet set**; 2026-11-20 stays recorded until it is. Once a date is set, re-estimate the remaining workload from the 6 blocks done so far |
+| Exam pacing decision | **Updated 2026-12-03: exam date set to 2026-12-27**, but this is **not a realistic completion date** and is flagged to move to **~late Feb–early Mar 2027**. Reasoning: Sections 1–4 plus the first two EC2 videos are done (~1 h 35 min of 27 h 25 min video covered; ~25 h 50 min, ~70–90 blocks, remaining). The method is retention-first (blocks run 20–120 min for ~10 min of video), so true remaining effort is ~50–80 study hours. At a consistent ~1 h/day that lands around late Feb–early Mar; the limiting factor is consistency, not per-session speed. Reassess around Section 8–9 with real block-timing data. Supersedes the 2026-11-11 decision (move the date out, not yet set) |
 | Days from 2026-10-15 to Nov 7 / Nov 10 / Nov 20 | 23 / 26 / 36 |
 | Observed time per block | Percipio M01-B01: not recorded. **Udemy S03-B01: about 30 to 40 min, estimated and not timed** (videos about 8.5 min at 1.5x and 1.25x, review about 20 to 30 min). Time the next block with a phone timer to get a measured number |
 | Udemy S04-B01 | About 20 to 25 min, learner's estimate, only video 1 timed. Listed video time is 11:33 plus checks, quiz, practical and reflection, so this is probably an underestimate |
@@ -359,8 +394,8 @@ Where to pick up if a block was interrupted.
 | Udemy S04-B02 | 20 to 25 min, learner's estimate. Likely an underestimate: videos 1 to 3 alone were about 25 min (one video 18 min with the hands-on), plus the checks, quiz, practical and reflection |
 | Udemy pace so far | Four blocks, all estimated and not fully timed (S03-B01 about 30 to 40 min, S04-B01 about 20 to 25 min, S04-B02 about 20 to 25 min, S04-B03 about 90 to 120 min with the rotation practical). The earlier ones are likely low, and S04-B03 includes an unplanned extension. Not enough to project the course. Needs the course's total video minutes and one properly timed block |
 | Playback speed | 1.25x worked best for understanding; 1.5x was fine for material already familiar |
-| Estimated remaining workload | *(not yet known)* |
-| Gap to first-pass target | *(not yet known)* |
+| Estimated remaining workload | **~25 h 50 min of video remaining** (of 27 h 25 min), roughly **70–90 blocks**; ~50–80 study hours including hands-on and recall (estimate 2026-12-03) |
+| Gap to first-pass target | At a consistent ~1 h/day, completion lands ~late Feb–early Mar 2027; Dec 27 is ~2+ months short of realistic at the observed cadence |
 | Module-end Percipio test scores | *(none yet)* |
 
 ## Running metrics
@@ -368,13 +403,13 @@ Where to pick up if a block was interrupted.
 | Metric | Value |
 |---|---|
 | Percipio modules completed | 0 |
-| Udemy blocks completed | 6 |
+| Udemy blocks completed | 8 |
 | Blocks completed | 1 |
-| Questions answered (first attempt) | 35 (Percipio 5, Udemy 30) |
-| Overall first-attempt accuracy | 30/35 (86%); Udemy so far 28/30 |
-| Single-answer accuracy | 18/21 (86%) |
-| Multi-select accuracy | 12/14 (86%) |
+| Questions answered (first attempt) | 45 (Percipio 5, Udemy 40) |
+| Overall first-attempt accuracy | 39/45 (87%); Udemy so far 37/40 |
+| Single-answer accuracy | 25/28 (89%) |
+| Multi-select accuracy | 14/17 (82%) |
 | Blocks under 4/5 | 1 (M01-B01) |
-| Open revisit items | 10 |
-| Reviewing | 16 |
-| Solid | 0 |
+| Open revisit items | 8 |
+| Reviewing | 19 |
+| Solid | 2 |
