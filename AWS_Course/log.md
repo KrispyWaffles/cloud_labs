@@ -55,7 +55,7 @@ silently, and nothing is recorded as done that wasn't.
 | 26 | Check the real account state instead of assuming (MFA, access keys, password policy) | Predicted wrong in the S04-B04 audit (MFA and keys); assumed a custom password policy existed when only the default applied (S04-B05) | S04-B04, 2026-11-04 | 2 | Open | Before saying a control is in place, check it (credentials report, CLI or console). Track whether it recurs |
 | 27 | A security group sits outside the instance (a gate in front of it), not inside the OS, and holds allow rules only (deny is a NACL) | In S05-B01 Q3 picked "filters inside the OS" (false) and missed "allow rules only" | S05-B01, 2026-12-07 | 1 | Reviewing | S05-B02 2026-12-14: Q4 chose NACL for a deny requirement cold, with correct reasoning (SG = allow-only), and SG-lives-outside taught/quizzed 3/3. First clean recall on a different day → Reviewing. One more unaided recall → Solid |
 | 28 | Why the private IPv4 is stable (assigned from the subnet) while the public IPv4 rotates (from AWS's pool) on stop/start | In S05-B01 Q2 gave the right answer but the wrong why ("a security thing") | S05-B01, 2026-12-07 | 1 | Reviewing | Right answer, reasoning corrected the same session. S05-B02 2026-12-14: applied the stop/start rotation correctly (grab the new public IP), but the *why* (subnet vs AWS pool) was not re-tested unaided. One clean recall of the why on a different day |
-| 29 | "My IP" as an SG rule source = my *client's* address (changes when my connection changes), distinct from the instance's own public IP that rotates on stop/start | In S05-B02 explained the "My IP" timeout warning using the instance stop/start IP instead; corrected same session | S05-B02, 2026-12-14 | 1 | Reviewing | Surfaced and corrected same session. One clean recall on a different day: what does "My IP" refer to, and how is it different from the instance's public IP changing? |
+| 29 | "My IP" as an SG rule source = my *client's* (laptop's) public address, the machine I connect FROM; it changes when I move networks or my ISP reassigns it — NOT the instance's public IP (which only rotates on stop/start) | S05-B02 2026-12-14 confused it with the instance IP; 2026-12-14 warm-up missed again; S05-B03 2026-12-16 Q3 picked "instance public IP rotated" despite a "no stop/start" clue | S05-B02, 2026-12-14 | 3 | Open | **Persistent (3 misses).** The concrete "same laptop at a coffee shop" framing finally landed (assisted). Next: one **unaided** recall on a different day — "what does 'My IP' point to, and what makes it stop matching?" Do NOT front-load the explanation |
 
 *Seeded 2026-10-14 from `PROGRESS.md` and lab Q&A results. Edit anything that doesn't
 match my own sense of where I'm stuck.*
@@ -79,6 +79,7 @@ mapped separately where the exam guide supports it (`WORKFLOW.md`, section 9).
 | S04-B05 | Section 4 (section close) | 19. IAM Best Practices (1:29)<br>20. IAM Summary (1:05, wrap-up)<br>IAM & AWS CLI Quiz (Udemy section quiz) | Pull the IAM ideas together as a short best-practices checklist | Task 1.1 (security best practices). Practical to be decided: a read-only self-check of my own account against the checklist | Complete, logged 2026-11-11 |
 | S05-B01 | Section 5: EC2 Fundamentals (16 lectures, 1 hr 37 min, plus a section quiz) | 1. AWS Budget Setup (5:05, setup: no check; a budget alert already exists)<br>2. EC2 Basics (3:32)<br>3. Create an EC2 Instance with EC2 User Data to have a Website Hands On (13:48, Udemy hands-on)<br>4. EC2 Instance Types Basics (4:51) | Explain what an EC2 instance is and what it is made of, launch one that serves a web page, and choose an instance type for a workload | Task 3.2 (the guide lists selecting compute options and features, such as EC2 instance types) | Complete, logged 2026-12-07 |
 | S05-B02 | Section 5 | 5. Security Groups & Classic Ports Overview (7:18)<br>6. Security Groups Hands On (4:45, Udemy hands-on)<br>7. SSH Overview (2:47)<br>8. How to SSH using Linux or Mac (7:05, Udemy hands-on)<br>Skipped as not applicable (Mac): How to SSH using Windows (6:08), How to SSH using Windows 10 (5:01) | Explain how security groups control traffic by port and source, and connect to an instance over SSH | Task 1.2 (the guide lists controlling ports, protocols and network traffic, and security groups as VPC security components) | **Done — 5/5, logged 2026-12-14** |
+| S05-B03 | Section 5 | EC2 Instance Connect (browser SSH), IAM Roles for EC2 (hands-on) | Connect to EC2 without managing keys, and give an instance AWS API access via a role instead of stored keys | Task 1.1 (IAM roles for workloads) and 1.2 (secure workloads) | **Done — 4/5, logged 2026-12-16** |
 | S05-B03 | Section 5 | 9. SSH Troubleshooting (1:23, read)<br>10. EC2 Instance Connect (3:15)<br>11. EC2 Instance Roles Demo (4:19, Udemy hands-on) | Fix common SSH problems, connect without a key file, and give an instance permissions through a role instead of stored keys | Task 1.1 (roles and role-based access); builds on S04-B04 | Planned |
 | S05-B04 | Section 5 (section close) | 12. EC2 Instance Purchasing Options (9:48)<br>13. Spot Instances & Spot Fleet (8:52)<br>14. EC2 Instances Launch Types Hands On (8:52, Udemy hands-on)<br>EC2 Fundamentals Quiz (Udemy section quiz) | Compare purchasing options by cost, availability and commitment, and pick one for a workload | Task 4.2 (the guide lists AWS purchasing options such as Spot Instances, Reserved Instances and Savings Plans) | Planned |
 
@@ -131,6 +132,23 @@ One block per logged block, added when it's logged:
 |---|---|---|---|---|---|---|
 | 1 | single / multi (pick N) | ... | ... | ... | right / wrong / partial / guessed | hint used? |
 ```
+
+### S05-B03 EC2 Instance Connect & IAM Roles for EC2 (Udemy, 2026-12-16)
+First-attempt score **4/5** (single-answer 3/4, multi-select 1/1), no guesses marked. Logged 2026-12-16.
+
+| Q | Type | Topic | My answer + reason | Correct answer | First attempt | Notes |
+|---|---|---|---|---|---|---|
+| 1 | single | Right way to give an EC2 app S3 access | B: attach an IAM role — no long-lived keys on the box | B | right | Reasoning sound (anyone with access could steal pasted keys) |
+| 2 | single | Instance Connect fails, instance healthy — first check | C: security group port 22 inbound (SSH under the hood) | C | right | Reasoning sound |
+| 3 | single | "My IP" SG rule, instance never stopped, a week later timeout | A: instance public IP needs updating | B | **wrong** | Missed the "no stop/start" clue. The instance public IP only rotates on stop/start; the cause was the learner's **client** IP changing. #29 trap (3rd miss) |
+| 4 | single | Role policy removed while instance runs — effect on API calls | C: access denied, permissions read live from the role | C | right | Reasoning sound (incl. propagation delay) |
+| 5 | multi (pick 2) | Contrast Instance Connect vs IAM role | A, C: login vs API auth; Instance Connect needs port 22, role does not | A, C | right | Reasoning sound |
+
+Fresh check after Q3 (assisted, not scored): the "take the same laptop to a coffee shop" framing — answered correctly ("My IP" = client address, changes with network/location). The concrete framing is what landed it; counts as Reviewing-at-best, needs an unaided recall on a different day.
+
+Per-video quizzes: EC2 Instance Connect 3/3 (still needs port 22, temp key = no key management, OS-agnostic fallback), IAM Roles for EC2 3/3 (never `aws configure` keys on EC2, role gives temp creds via the metadata endpoint, permissions live from the role). Session-start warm-up (2026-12-14, not scored): #27 recalled correctly (SG allow-only, NACL for deny); #29 missed (confused "My IP" with the instance private IP) — folded into the block as a focus item.
+
+Practical: conceptual/console block — no new billable lab. The IAM-role video was a console walkthrough; the EC2 launch+SSH+teardown practical was already satisfied in S05-B02. Nothing left running.
 
 ### S05-B02 Security Groups & SSH (Udemy, 2026-12-14)
 First-attempt score **5/5** (single-answer 4/4, multi-select 1/1), no guesses marked. Logged 2026-12-14.
@@ -358,7 +376,7 @@ Where to pick up if a block was interrupted.
 
 | Block | Videos received | Stage reached | Next action |
 |---|---|---|---|
-| S05-B02 (EC2: Security Groups & SSH) | — | **Block complete and logged 2026-12-14** (5/5 block review, all per-video quizzes 3/3, hands-on done + torn down). See the S05-B02 score section and `notes/S05-B02.md`. | **Next session:** short recall warm-up (good candidates: #27 SG allow-only/NACL, #29 "My IP" vs instance IP, #28 the private/public IP *why*), then continue Section 5 — EC2 Instance Connect and/or the EC2 purchasing options (On-Demand / Reserved / Spot). Confirm the exact next videos from `courseScreenshot.pdf`. |
+| S05-B03 (EC2: Instance Connect & IAM roles) | — | **Block complete and logged 2026-12-16** (4/5 block review; both per-video quizzes 3/3). See the S05-B03 score section and `notes/S05-B03.md`. | **Next session:** short recall warm-up — **prioritize #29** (the "My IP" trap, 3 misses; ask it UNAIDED, no explanation first), plus #28 (private/public IP *why*). Then start **S05-B04 — EC2 Purchasing Options** (On-Demand / Reserved / Savings Plans / Spot / Dedicated Hosts / Dedicated Instances / Capacity Reservations): a big, exam-heavy block — plan it from `courseScreenshot.pdf` first. |
 
 ## Parked / unresolved
 
@@ -403,13 +421,13 @@ Where to pick up if a block was interrupted.
 | Metric | Value |
 |---|---|
 | Percipio modules completed | 0 |
-| Udemy blocks completed | 8 |
+| Udemy blocks completed | 9 |
 | Blocks completed | 1 |
-| Questions answered (first attempt) | 45 (Percipio 5, Udemy 40) |
-| Overall first-attempt accuracy | 39/45 (87%); Udemy so far 37/40 |
-| Single-answer accuracy | 25/28 (89%) |
-| Multi-select accuracy | 14/17 (82%) |
+| Questions answered (first attempt) | 50 (Percipio 5, Udemy 45) |
+| Overall first-attempt accuracy | 43/50 (86%); Udemy so far 41/45 |
+| Single-answer accuracy | 28/32 (88%) |
+| Multi-select accuracy | 15/18 (83%) |
 | Blocks under 4/5 | 1 (M01-B01) |
-| Open revisit items | 8 |
-| Reviewing | 19 |
+| Open revisit items | 9 |
+| Reviewing | 18 |
 | Solid | 2 |
